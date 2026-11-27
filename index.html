@@ -1,9 +1,859 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Under Construction</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Eylul Galimidi</title>
+<meta name="description" content="Eylul Galimidi, undergraduate researcher in cosmology and large-scale structure at the University of Michigan.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23121A2B'/%3E%3Cpath d='M6 9 L14 15 L25 8 M14 15 L12 25 M14 15 L26 21' stroke='%238FA8D6' stroke-width='1.6' fill='none'/%3E%3Ccircle cx='14' cy='15' r='3' fill='%23F4E3BD'/%3E%3Ccircle cx='25' cy='8' r='1.8' fill='%23E3EAF6'/%3E%3Ccircle cx='26' cy='21' r='1.8' fill='%23E3EAF6'/%3E%3Ccircle cx='12' cy='25' r='1.5' fill='%23E3EAF6'/%3E%3C/svg%3E">
+<script>
+  /* Apply a saved theme before first paint, so there is no flash of the wrong colours */
+  (function () {
+    try {
+      var t = localStorage.getItem("theme");
+      if (t === "light" || t === "dark") document.documentElement.setAttribute("data-theme", t);
+    } catch (e) {}
+  })();
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Spectral:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #EEF1F5;
+    --surface: #FFFFFF;
+    --ink: #19202E;
+    --muted: #5B6576;
+    --rule: #D3D9E1;
+    --link: #2A4894;
+    --accent: #A45F12;          /* warm amber, taken from the brightest knots in Figure 1 */
+    --accent-soft: #F6E7CF;
+    --chip: #E3E8F0;
+    --figure: #121A2B;
+    --shadow: 0 1px 2px rgba(18, 26, 43, 0.05), 0 6px 24px rgba(18, 26, 43, 0.06);
+    --serif: "Spectral", "Iowan Old Style", "Palatino Linotype", Palatino, Georgia, serif;
+    --sans: "Hanken Grotesk", "Helvetica Neue", Arial, system-ui, sans-serif;
+    color-scheme: light;
+    box-sizing: border-box;
+    padding-top: env(safe-area-inset-top, 0px);
+    padding-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #131925; --surface: #1A2231; --ink: #E4E8EE; --muted: #97A1B1;
+      --rule: #2A3446; --link: #9DB5F2; --accent: #E8B76A; --accent-soft: #3A2E1E;
+      --chip: #243046; --figure: #0D1320;
+      --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.25);
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #131925; --surface: #1A2231; --ink: #E4E8EE; --muted: #97A1B1;
+    --rule: #2A3446; --link: #9DB5F2; --accent: #E8B76A; --accent-soft: #3A2E1E;
+    --chip: #243046; --figure: #0D1320;
+    --shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 8px 28px rgba(0, 0, 0, 0.25);
+    color-scheme: dark;
+  }
+
+  *, *::before, *::after { box-sizing: inherit; }
+  html { scroll-padding-top: env(safe-area-inset-top, 0px); -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font-family: var(--serif);
+    font-size: 1.125rem;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  img, canvas, svg { max-width: 100%; }
+
+  a { color: var(--link); text-decoration-thickness: 1px; text-underline-offset: 0.18em; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--link); outline-offset: 3px; border-radius: 2px; }
+
+  .shell {
+    display: grid;
+    grid-template-columns: 16rem minmax(0, 42rem);
+    gap: 4.5rem;
+    max-width: 66rem;
+    margin: 0 auto;
+    padding: 4.5rem 2rem 4rem;
+  }
+
+  /* ---------- Masthead ---------- */
+  .masthead { position: sticky; top: calc(4.5rem + env(safe-area-inset-top, 0px)); align-self: start; }
+  .portrait {
+    position: relative;
+    width: 9.5rem;
+    aspect-ratio: 1;
+    margin-bottom: 1.6rem;
+    border-radius: 50%;
+    padding: 4px;
+    background: conic-gradient(from 210deg, var(--accent), #6F8FD0, var(--accent));
+  }
+  .portrait img, .portrait .initials {
+    display: block;
+    width: 100%;
+    height: 100%;
+    border-radius: 50%;
+    object-fit: cover;
+    border: 3px solid var(--bg);
+  }
+  .portrait .initials {
+    display: none;
+    place-items: center;
+    background: var(--figure);
+    color: #F4E3BD;
+    font-family: var(--serif);
+    font-weight: 300;
+    font-size: 2.6rem;
+    letter-spacing: 0.04em;
+  }
+  .portrait.no-photo .initials { display: grid; }
+
+  .name {
+    font-weight: 300;
+    font-size: 2.25rem;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    margin: 0 0 0.6rem;
+  }
+  .name a { color: inherit; text-decoration: none; }
+  .role {
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    line-height: 1.5;
+    color: var(--muted);
+    margin: 0 0 2.25rem;
+  }
+  .role .tag-desi {
+    display: inline-block;
+    margin-top: 0.45rem;
+    padding: 0.1rem 0.55rem;
+    border-radius: 999px;
+    background: var(--accent-soft);
+    color: var(--accent);
+    font-size: 0.78rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+  }
+  .nav { list-style: none; margin: 0; padding: 0; font-family: var(--sans); font-size: 1.0625rem; }
+  .nav li + li { margin-top: 0.35rem; }
+  .nav a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.75rem;
+    color: var(--muted);
+    text-decoration: none;
+    padding: 0.2rem 0;
+  }
+  .nav a::before {
+    content: "";
+    width: 1.2rem;
+    height: 0.48rem;
+    border: 1.5px solid var(--accent);
+    border-radius: 50%;
+    transform: rotate(-25deg);
+    opacity: 0;
+    transition: opacity 0.2s ease;
+  }
+  .nav a:hover { color: var(--ink); }
+  .nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+  .nav a[aria-current="page"]::before { opacity: 1; }
+
+  .theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.55rem;
+    margin-top: 2rem;
+    padding: 0.35rem 0.85rem 0.35rem 0.7rem;
+    font-family: var(--sans);
+    font-size: 0.875rem;
+    line-height: 1.2;
+    color: var(--muted);
+    background: transparent;
+    border: 1px solid var(--rule);
+    border-radius: 999px;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { color: var(--ink); border-color: var(--muted); }
+  .theme-toggle svg { width: 1rem; height: 1rem; flex: none; }
+  .theme-toggle .icon-sun { display: none; }
+  .theme-toggle[data-mode="dark"] .icon-sun { display: block; }
+  .theme-toggle[data-mode="dark"] .icon-moon { display: none; }
+
+  /* ---------- Shared type ---------- */
+  main section[hidden] { display: none; }
+  .eyebrow {
+    font-family: var(--sans);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin: 0 0 0.6rem;
+  }
+  h2 {
+    font-weight: 300;
+    font-size: 2.5rem;
+    line-height: 1.12;
+    letter-spacing: -0.015em;
+    margin: 0 0 1.5rem;
+  }
+  h2:focus { outline: none; }
+  h3 { font-weight: 500; font-size: 1.1875rem; line-height: 1.35; margin: 0 0 0.4rem; }
+  p { margin: 0 0 1.1rem; }
+  .lede { font-size: 1.375rem; line-height: 1.5; font-weight: 300; }
+  .lede em { font-style: italic; color: var(--accent); }
+
+  /* ---------- Figure ---------- */
+  .figure { margin: 2rem 0 2.25rem; }
+  .plate {
+    position: relative;
+    background: var(--figure);
+    border-radius: 14px;
+    aspect-ratio: 2 / 1;
+    width: 100%;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+  }
+  .plate canvas { display: block; width: 100%; height: 100%; }
+  .plate .scale {
+    position: absolute; right: 1rem; bottom: 1rem; width: 10%;
+    text-align: center; white-space: nowrap;
+    font-family: var(--sans); font-size: 0.75rem; color: #C9D2E3;
+  }
+  .plate .scale::before { content: ""; display: block; width: 100%; height: 1px; background: #C9D2E3; margin-bottom: 0.3rem; }
+  .plate .scale span { display: block; margin: 0 -50%; text-shadow: 0 0 4px #121A2B, 0 0 2px #121A2B; }
+  .figure-controls {
+    display: flex; align-items: center; gap: 0.9rem; margin-top: 0.9rem;
+    font-family: var(--sans); font-size: 0.875rem; color: var(--muted);
+  }
+  .figure-controls input { flex: 1; accent-color: var(--accent); min-width: 0; }
+  .figure-controls output { font-variant-numeric: tabular-nums; min-width: 4.5ch; color: var(--ink); }
+  figcaption { margin-top: 0.6rem; font-size: 0.9375rem; line-height: 1.5; color: var(--muted); }
+  figcaption b { font-weight: 500; color: var(--ink); }
+
+  /* ---------- At-a-glance cards ---------- */
+  .glance {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 0.9rem;
+    margin: 0 0 2rem;
+    padding: 0;
+    list-style: none;
+  }
+  .glance li {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1rem 1.1rem 1.1rem;
+    box-shadow: var(--shadow);
+    border-top: 3px solid var(--accent);
+  }
+  .glance li:nth-child(2) { border-top-color: #6F8FD0; }
+  .glance li:nth-child(3) { border-top-color: var(--muted); }
+  .glance .k {
+    display: block;
+    font-family: var(--sans);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 0.3rem;
+  }
+  .glance .v { display: block; font-size: 1.0625rem; line-height: 1.35; }
+
+  /* ---------- Buttons ---------- */
+  .buttons { display: flex; flex-wrap: wrap; gap: 0.6rem; margin-top: 1.75rem; }
+  .btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.55rem 1rem;
+    border-radius: 999px;
+    font-family: var(--sans);
+    font-size: 0.9375rem;
+    font-weight: 500;
+    text-decoration: none;
+    color: var(--ink);
+    background: var(--surface);
+    border: 1px solid var(--rule);
+    transition: border-color 0.15s ease, transform 0.15s ease;
+  }
+  .btn:hover { border-color: var(--accent); transform: translateY(-1px); }
+  .btn svg { width: 1.05rem; height: 1.05rem; flex: none; }
+  .btn.primary { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+  .btn.primary:hover { border-color: var(--accent); }
+
+  /* ---------- Research cards ---------- */
+  .card {
+    display: grid;
+    grid-template-columns: 9rem minmax(0, 1fr);
+    gap: 1.4rem;
+    align-items: start;
+    background: var(--surface);
+    border-radius: 14px;
+    padding: 1.25rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 1.1rem;
+  }
+  .thumb {
+    background: var(--figure);
+    border-radius: 10px;
+    aspect-ratio: 1;
+    overflow: hidden;
+    display: grid;
+    place-items: center;
+  }
+  .thumb canvas { width: 100%; height: 100%; image-rendering: pixelated; display: block; }
+  .thumb svg { width: 100%; height: 100%; display: block; }
+  .status {
+    display: inline-block;
+    font-family: var(--sans);
+    font-size: 0.72rem;
+    font-weight: 600;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    padding: 0.12rem 0.55rem;
+    border-radius: 999px;
+    margin-bottom: 0.5rem;
+    background: var(--chip);
+    color: var(--muted);
+  }
+  .status.live { background: var(--accent-soft); color: var(--accent); }
+  .status.live::before {
+    content: ""; display: inline-block; width: 0.45rem; height: 0.45rem; border-radius: 50%;
+    background: currentColor; margin-right: 0.4rem; vertical-align: 0.08em;
+  }
+  .card p { font-size: 1.03rem; margin-bottom: 0.75rem; }
+  .chips { display: flex; flex-wrap: wrap; gap: 0.4rem; margin: 0; padding: 0; list-style: none; }
+  .chips li {
+    font-family: var(--sans);
+    font-size: 0.8rem;
+    padding: 0.15rem 0.6rem;
+    border-radius: 6px;
+    background: var(--chip);
+    color: var(--ink);
+  }
+  .subhead { margin: 2.5rem 0 1rem; }
+
+  /* ---------- Publications ---------- */
+  .year-group { display: grid; grid-template-columns: 4rem minmax(0, 1fr); gap: 1rem; margin-bottom: 0.6rem; }
+  .year {
+    font-family: var(--sans); font-size: 1.5rem; font-weight: 500; color: var(--accent);
+    line-height: 1.2; padding-top: 1.2rem; font-variant-numeric: tabular-nums;
+  }
+  .pubs { list-style: none; margin: 0; padding: 0; }
+  .pubs li {
+    background: var(--surface);
+    border-radius: 12px;
+    padding: 1.1rem 1.25rem;
+    box-shadow: var(--shadow);
+    margin-bottom: 0.9rem;
+    border-left: 3px solid var(--rule);
+  }
+  .pubs li.first { border-left-color: var(--accent); }
+  .pub-title { display: block; font-weight: 500; line-height: 1.4; margin-bottom: 0.25rem; }
+  a.pub-title { color: var(--ink); text-decoration: underline; text-decoration-color: var(--rule); text-decoration-thickness: 1px; }
+  a.pub-title:hover { color: var(--link); text-decoration-color: currentColor; }
+  a.pub-title .ext { font-family: var(--sans); font-size: 0.85em; color: var(--accent); }
+  .pub-meta { display: block; font-size: 0.98rem; color: var(--muted); line-height: 1.5; }
+  .pub-meta strong { font-weight: 500; color: var(--ink); }
+  .pub-links { font-family: var(--sans); font-size: 0.875rem; margin-top: 0.4rem; }
+  .pub-links a + a { margin-left: 1rem; }
+  .legend { font-family: var(--sans); font-size: 0.875rem; color: var(--muted); margin-bottom: 1.5rem; }
+  .legend i { display: inline-block; width: 0.8rem; height: 0.8rem; border-radius: 2px; background: var(--accent); vertical-align: -0.08em; margin-right: 0.3rem; }
+
+  /* ---------- Contact ---------- */
+  .contact-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0.9rem; margin-top: 1.5rem; }
+  .contact-card {
+    display: flex; align-items: center; gap: 0.9rem;
+    background: var(--surface); border-radius: 12px; padding: 1rem 1.1rem;
+    box-shadow: var(--shadow); text-decoration: none; color: var(--ink);
+    border: 1px solid transparent; transition: border-color 0.15s ease;
+  }
+  .contact-card:hover { border-color: var(--accent); }
+  .contact-card .ic {
+    flex: none; width: 2.4rem; height: 2.4rem; border-radius: 50%;
+    display: grid; place-items: center; background: var(--accent-soft); color: var(--accent);
+  }
+  .contact-card .ic svg { width: 1.15rem; height: 1.15rem; }
+  .contact-card .lbl { display: block; font-family: var(--sans); font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+  .contact-card .val { display: block; font-size: 1rem; overflow-wrap: anywhere; color: var(--link); }
+  .contact-card.wide { grid-column: 1 / -1; }
+
+  footer { font-family: var(--sans); font-size: 0.8125rem; color: var(--muted); margin-top: 4rem; }
+
+  /* ---------- Narrow screens ---------- */
+  @media (max-width: 52rem) {
+    .shell { grid-template-columns: minmax(0, 1fr); gap: 2.25rem; padding: 2rem 1rem 3rem; }
+    .masthead {
+      position: relative; top: auto;
+      display: grid; grid-template-columns: 5rem minmax(0, 1fr); column-gap: 1rem; align-items: center;
+    }
+    .portrait { width: 5rem; margin: 0; padding: 3px; grid-row: 1 / span 2; }
+    .portrait .initials { font-size: 1.5rem; }
+    .name { font-size: 1.75rem; padding-right: 3rem; margin: 0 0 0.2rem; align-self: end; }
+    .role { margin: 0; align-self: start; font-size: 0.875rem; }
+    .masthead nav { grid-column: 1 / -1; margin-top: 1.4rem; }
+    .nav {
+      display: flex; flex-wrap: nowrap; justify-content: space-between; gap: 0.6rem;
+      font-size: clamp(0.875rem, 4.1vw, 1.0625rem); white-space: nowrap; overflow-x: auto; scrollbar-width: none;
+    }
+    .nav li + li { margin-top: 0; }
+    .nav a::before { display: none; }
+    .nav a[aria-current="page"] { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+    .theme-toggle {
+      position: absolute; top: 0; right: 0; margin: 0;
+      width: 2.4rem; height: 2.4rem; padding: 0; justify-content: center;
+    }
+    .theme-toggle .theme-label { display: none; }
+    h2 { font-size: 2rem; }
+    .lede { font-size: 1.2rem; }
+    .glance { grid-template-columns: minmax(0, 1fr); gap: 0.6rem; }
+    body { font-size: 1.0625rem; }
+  }
+  @media (max-width: 34rem) {
+    .card { grid-template-columns: minmax(0, 1fr); }
+    .thumb { aspect-ratio: 2.4 / 1; }
+    .year-group { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .year { padding-top: 0.4rem; margin-bottom: 0.5rem; }
+    .contact-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
 </head>
 <body>
-    <h1>Under Construction :)</h1>
+<div class="shell">
+
+  <header class="masthead">
+    <div class="portrait">
+      <img src="headshot.png" alt="Eylul Galimidi" width="600" height="600"
+           onerror="this.parentNode.classList.add('no-photo'); this.remove();">
+      <span class="initials" aria-hidden="true">EG</span>
+    </div>
+    <p class="name"><a href="#about">Eylul Galimidi</a></p>
+    <p class="role"><span class="tag-desi">University of Michigan</span></p>
+    <nav aria-label="Sections">
+      <ul class="nav">
+        <li><a href="#about">About me</a></li>
+        <li><a href="#research">Research</a></li>
+        <li><a href="#publications">Publications</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+    <button type="button" class="theme-toggle" id="theme-toggle" aria-label="Switch to dark mode">
+      <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M20.5 13.2A8.5 8.5 0 1 1 10.8 3.5a6.6 6.6 0 0 0 9.7 9.7z"/>
+      </svg>
+      <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
+        <circle cx="12" cy="12" r="4"/>
+        <path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>
+      </svg>
+      <span class="theme-label">Dark mode</span>
+    </button>
+  </header>
+
+  <main>
+    <!-- ABOUT -->
+    <section id="about" aria-labelledby="about-h">
+      <h2 id="about-h" tabindex="-1">About me</h2>
+
+      <p class="lede">I’m an undergraduate at the University of Michigan working on <em>precision survey cosmology</em>:
+        using computational and statistical tools to understand the large-scale structure of the universe.</p>
+
+      <figure class="figure">
+        <div class="plate">
+          <canvas id="web" width="1400" height="700" role="img" aria-label="Simulated slice of the cosmic web: dense knots joined by filaments around empty voids"></canvas>
+          <span class="scale"><span>50 Mpc/h</span></span>
+        </div>
+        <div class="figure-controls">
+          <label for="zslider">Redshift</label>
+          <input id="zslider" type="range" min="0" max="1000" value="1000" step="1" aria-describedby="fig1-cap">
+          <output for="zslider" id="z-out">z = 0</output>
+        </div>
+        <figcaption id="fig1-cap"><b>Figure 1.</b> Structure growing from a Gaussian random field under the Zel’dovich approximation, computed in your browser.
+          Slide left to go back in time.</figcaption>
+      </figure>
+
+      <p>Most of my work is building forward models: simulated galaxy catalogs that look like real surveys,
+        and the tools to measure clustering statistics from them.</p>
+      <p>I came to cosmology from star and planet formation, where I studied dust evolution in
+        protoplanetary disks with self-consistent models of disk structure and emission.</p>
+
+      <div class="buttons">
+        <a class="btn primary" href="cv.pdf">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5M9 13h6M9 17h6"/></svg>
+          CV (PDF)
+        </a>
+        <a class="btn" href="https://github.com/galimidi">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg>
+          GitHub
+        </a>
+        <a class="btn" href="https://orcid.org/0009-0000-0630-5735">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10v6.5M8.5 7.3v.01M11.5 16.5V9.5h2a3.5 3.5 0 0 1 0 7z"/></svg>
+          ORCID
+        </a>
+      </div>
+    </section>
+
+    <!-- RESEARCH -->
+    <section id="research" aria-labelledby="research-h" hidden>
+      <h2 id="research-h" tabindex="-1">Research</h2>
+      <p class="lede">How do we get robust cosmology out of galaxy surveys?</p>
+      <!-- <p>That means making mock catalogs realistic enough to test analyses on, and making sure the statistics we
+        measure from them mean what we think they mean.</p> -->
+
+      <article class="card">
+        <div class="thumb"><canvas id="covmat" width="54" height="54" role="img" aria-label="Illustrative block covariance matrix for power spectrum multipoles of two tracers"></canvas></div>
+        <div>
+          <span class="status live">Current</span>
+          <h3>Covariance of the power spectrum</h3>
+          <p>Implementing and validating analytical methods to compute the covariance matrix of the power spectrum
+            multipoles in the general multi-tracer case.</p>
+        </div>
+      </article>
+
+      <h3 class="eyebrow subhead">Earlier work</h3>
+
+      <article class="card">
+        <div class="thumb">
+          <svg viewBox="0 0 120 120" role="img" aria-label="Sketch of a star surrounded by an inclined protoplanetary disk">
+            <defs>
+              <radialGradient id="glow" cx="50%" cy="50%" r="50%">
+                <stop offset="0" stop-color="#FFF4DA"/><stop offset="0.35" stop-color="#F4C77E" stop-opacity="0.8"/><stop offset="1" stop-color="#F4C77E" stop-opacity="0"/>
+              </radialGradient>
+              <radialGradient id="disk" cx="50%" cy="50%" r="50%">
+                <stop offset="0.12" stop-color="#E9B46A" stop-opacity="0.9"/><stop offset="0.6" stop-color="#9C6A3A" stop-opacity="0.55"/><stop offset="1" stop-color="#3A3F5C" stop-opacity="0"/>
+              </radialGradient>
+            </defs>
+            <g transform="translate(60 60) rotate(-18)">
+              <ellipse rx="54" ry="19" fill="url(#disk)"/>
+              <ellipse rx="34" ry="12" fill="none" stroke="#121A2B" stroke-width="3" opacity="0.7"/>
+              <ellipse rx="46" ry="16" fill="none" stroke="#F4E3BD" stroke-width="0.6" opacity="0.5"/>
+            </g>
+            <circle cx="60" cy="60" r="16" fill="url(#glow)"/>
+            <circle cx="60" cy="60" r="3.5" fill="#FFF8EA"/>
+          </svg>
+        </div>
+        <div>
+          <span class="status">Star &amp; planet formation</span>
+          <h3>Dust depletion in protoplanetary disks</h3>
+          <p>Investigated dust depletion in protoplanetary disks with a focus on high accretors, and applied
+            simulation-based inference to infer disk properties from observations.</p>
+        </div>
+      </article>
+    </section>
+
+    <!-- PUBLICATIONS -->
+    <section id="publications" aria-labelledby="pubs-h" hidden>
+      <h2 id="pubs-h" tabindex="-1">Publications</h2>
+      <p class="legend"><i></i>First or co-first author &nbsp;·&nbsp; * equal contribution</p>
+
+      <div class="year-group">
+        <div class="year">2026</div>
+        <ol class="pubs" reversed>
+          <li class="first">
+            <span class="status live">Submitted</span>
+            <span class="pub-title">Connecting Calcium Depletion and Dust Evolution in the Rapid Accretor T28</span>
+            <span class="pub-meta"><strong>Galimidi, E.</strong> et al. <em>The Astrophysical Journal</em></span>
+            <!-- <div class="pub-links"><a href="#">arXiv</a><a href="#">ADS</a></div> -->
+          </li>
+          <li>
+            <span class="status">In prep</span>
+            <span class="pub-title">Survey window effects on the covariance of multi-tracer power spectrum multipoles</span>
+            <span class="pub-meta">Alves, O., Adamo, J., <strong>Galimidi, E.</strong>, et al. <em>Journal of Cosmology and Astroparticle Physics</em></span>
+            <!-- <div class="pub-links"><a href="#">arXiv</a><a href="#">ADS</a></div> -->
+          </li>
+          <li class="first">
+            <span class="status live">Published</span>
+            <a class="pub-title" href="https://iopscience.iop.org/article/10.3847/2515-5172/aeba87">GaussFit: A Tool for Multi-Gaussian Decomposition<span class="ext" aria-hidden="true"> ↗</span></a>
+            <span class="pub-meta">Bloor, C.* and <strong>Galimidi, E.*</strong> <em>RNAAS</em>, October 2026</span>          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- CONTACT -->
+    <section id="contact" aria-labelledby="contact-h" hidden>
+      <h2 id="contact-h" tabindex="-1">Contact</h2>
+      <p>The best way to reach me is by email. I’m happy to hear from anyone interested in cosmology, code, or collaboration.</p>
+      <div class="contact-grid">
+        <a class="contact-card wide" href="mailto:eylul@umich.edu">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg></span>
+          <span><span class="lbl">Email</span><span class="val">eylul@umich.edu</span></span>
+        </a>
+        <a class="contact-card" href="https://github.com/galimidi">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-3.16 19.49c.5.09.68-.22.68-.48v-1.7c-2.78.6-3.37-1.34-3.37-1.34-.45-1.16-1.11-1.47-1.11-1.47-.91-.62.07-.6.07-.6 1 .07 1.53 1.03 1.53 1.03.9 1.52 2.34 1.08 2.91.83.09-.65.35-1.09.63-1.34-2.22-.25-4.55-1.11-4.55-4.94 0-1.09.39-1.98 1.03-2.68-.1-.25-.45-1.27.1-2.65 0 0 .84-.27 2.75 1.02a9.5 9.5 0 0 1 5 0c1.91-1.29 2.75-1.02 2.75-1.02.55 1.38.2 2.4.1 2.65.64.7 1.03 1.59 1.03 2.68 0 3.84-2.34 4.68-4.57 4.93.36.31.68.92.68 1.85v2.75c0 .27.18.58.69.48A10 10 0 0 0 12 2z"/></svg></span>
+          <span><span class="lbl">GitHub</span><span class="val">github.com/galimidi</span></span>
+        </a>
+        <a class="contact-card" href="https://orcid.org/0009-0000-0630-5735">
+          <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="9.5"/><path d="M8.5 10v6.5M8.5 7.3v.01M11.5 16.5V9.5h2a3.5 3.5 0 0 1 0 7z"/></svg></span>
+          <span><span class="lbl">ORCID</span><span class="val">0009-0000-0630-5735</span></span>
+        </a>
+      </div>
+    </section>
+
+    <footer>Last updated November 2026</footer>
+  </main>
+</div>
+
+<script>
+(function () {
+  /* ---------- Light/dark toggle ---------- */
+  var root = document.documentElement;
+  var toggle = document.getElementById("theme-toggle");
+  var toggleLabel = toggle.querySelector(".theme-label");
+  var systemDark = window.matchMedia ? window.matchMedia("(prefers-color-scheme: dark)") : null;
+
+  function currentTheme() {
+    var t = root.getAttribute("data-theme");
+    if (t === "light" || t === "dark") return t;
+    return systemDark && systemDark.matches ? "dark" : "light";
+  }
+  function syncToggle() {
+    var now = currentTheme(), next = now === "dark" ? "light" : "dark";
+    toggle.setAttribute("data-mode", now);
+    toggleLabel.textContent = next === "dark" ? "Dark mode" : "Light mode";
+    toggle.setAttribute("aria-label", "Switch to " + next + " mode");
+  }
+  toggle.addEventListener("click", function () {
+    var next = currentTheme() === "dark" ? "light" : "dark";
+    root.setAttribute("data-theme", next);
+    try { localStorage.setItem("theme", next); } catch (e) {}
+    syncToggle();
+  });
+  if (systemDark) {
+    if (systemDark.addEventListener) systemDark.addEventListener("change", syncToggle);
+    else if (systemDark.addListener) systemDark.addListener(syncToggle);
+  }
+  syncToggle();
+
+  /* ---------- Section switching (works on GitHub Pages, no build step) ---------- */
+  var ids = ["about", "research", "publications", "contact"];
+  var links = document.querySelectorAll(".nav a");
+
+  function show(id, moveFocus) {
+    if (ids.indexOf(id) === -1) id = "about";
+    ids.forEach(function (s) {
+      document.getElementById(s).hidden = (s !== id);
+    });
+    links.forEach(function (a) {
+      if (a.getAttribute("href") === "#" + id) a.setAttribute("aria-current", "page");
+      else a.removeAttribute("aria-current");
+    });
+    var titles = { about: "About", research: "Research", publications: "Publications", contact: "Contact" };
+    document.title = "Eylul Galimidi | " + titles[id];
+    if (moveFocus) {
+      var h = document.querySelector("#" + id + " h2");
+      if (h) h.focus({ preventScroll: true });
+      window.scrollTo(0, 0);
+    }
+  }
+  window.addEventListener("hashchange", function () { show(location.hash.slice(1), true); });
+  show(location.hash.slice(1), false);
+
+  /* ---------- Research thumbnail: an illustrative multi-tracer covariance matrix ---------- */
+  // 2 tracers x 3 multipoles (l = 0, 2, 4) x 9 k-bins = 54 x 54, shown as a correlation matrix
+  (function () {
+    var cv = document.getElementById("covmat");
+    if (!cv) return;
+    var cx = cv.getContext("2d"), N = 54, nb = 9;
+    var im = cx.createImageData(N, N);
+    var lstr = [1, 0.55, 0.3];                  // cross-multipole coupling strength
+    var tstr = [[1, 0.7], [0.7, 1]];             // cross-tracer coupling strength
+    var lo = [18, 26, 43], mid = [70, 98, 160], hi = [244, 205, 140];
+    for (var i = 0; i < N; i++) {
+      for (var j = 0; j < N; j++) {
+        var ti = Math.floor(i / 27), tj = Math.floor(j / 27);
+        var li = Math.floor((i % 27) / nb), lj = Math.floor((j % 27) / nb);
+        var bi = i % nb, bj = j % nb;
+        var c = tstr[ti][tj] * (li === lj ? 1 : lstr[Math.abs(li - lj)] * 0.7) * Math.exp(-Math.abs(bi - bj) / 1.3);
+        var a = c < 0.5 ? lo : mid, b = c < 0.5 ? mid : hi, f = c < 0.5 ? c / 0.5 : (c - 0.5) / 0.5;
+        var p = (i * N + j) * 4;
+        im.data[p] = a[0] + f * (b[0] - a[0]); im.data[p + 1] = a[1] + f * (b[1] - a[1]); im.data[p + 2] = a[2] + f * (b[2] - a[2]); im.data[p + 3] = 255;
+      }
+    }
+    cx.putImageData(im, 0, 0);
+  })();
+
+  /* ---------- Figure 1: the cosmic web under the Zel'dovich approximation ---------- */
+  var canvas = document.getElementById("web");
+  var ctx = canvas.getContext("2d");
+  var W = canvas.width, H = canvas.height;
+  var slider = document.getElementById("zslider");
+  var out = document.getElementById("z-out");
+
+  var G = 512, NP = G * G;          // particles on a G x G grid, box = 500 Mpc/h
+  var off = document.createElement("canvas");
+  off.width = G; off.height = G;
+  var octx = off.getContext("2d");
+  var img = octx.createImageData(G, G);
+
+  // In-place radix-2 FFT
+  function fft1(re, im, inv) {
+    var n = re.length, i, j, k, t;
+    for (i = 1, j = 0; i < n; i++) {
+      var bit = n >> 1;
+      for (; j & bit; bit >>= 1) j ^= bit;
+      j ^= bit;
+      if (i < j) { t = re[i]; re[i] = re[j]; re[j] = t; t = im[i]; im[i] = im[j]; im[j] = t; }
+    }
+    for (var len = 2; len <= n; len <<= 1) {
+      var ang = 2 * Math.PI / len * (inv ? 1 : -1), wr = Math.cos(ang), wi = Math.sin(ang);
+      for (i = 0; i < n; i += len) {
+        var cr = 1, ci = 0;
+        for (k = 0; k < len / 2; k++) {
+          var a = i + k, b = a + len / 2;
+          var tr = re[b] * cr - im[b] * ci, ti = re[b] * ci + im[b] * cr;
+          re[b] = re[a] - tr; im[b] = im[a] - ti; re[a] += tr; im[a] += ti;
+          var ncr = cr * wr - ci * wi; ci = cr * wi + ci * wr; cr = ncr;
+        }
+      }
+    }
+    if (inv) for (i = 0; i < n; i++) { re[i] /= n; im[i] /= n; }
+  }
+  function fft2(re, im, inv) {
+    var r = new Float64Array(G), m = new Float64Array(G), x, y;
+    for (y = 0; y < G; y++) {
+      for (x = 0; x < G; x++) { r[x] = re[y * G + x]; m[x] = im[y * G + x]; }
+      fft1(r, m, inv);
+      for (x = 0; x < G; x++) { re[y * G + x] = r[x]; im[y * G + x] = m[x]; }
+    }
+    for (x = 0; x < G; x++) {
+      for (y = 0; y < G; y++) { r[y] = re[y * G + x]; m[y] = im[y * G + x]; }
+      fft1(r, m, inv);
+      for (y = 0; y < G; y++) { re[y * G + x] = r[y]; im[y * G + x] = m[y]; }
+    }
+  }
+
+  // Seeded Gaussian white noise, so the same universe appears on every visit
+  var seed = 20260923;
+  function rand() { seed = (seed * 16807) % 2147483647; return seed / 2147483647; }
+  function gauss() { var u = rand() || 1e-12, v = rand(); return Math.sqrt(-2 * Math.log(u)) * Math.cos(2 * Math.PI * v); }
+
+  var dr = new Float64Array(NP), di = new Float64Array(NP);
+  for (var q = 0; q < NP; q++) dr[q] = gauss();
+  fft2(dr, di, false);
+
+  // Displacement field psi_k = i k / k^2 * delta_k, with a smoothed power-law spectrum
+  var xr = new Float64Array(NP), xi = new Float64Array(NP);
+  var yr = new Float64Array(NP), yi = new Float64Array(NP);
+  var nIdx = -1.0, kc = 30;
+  for (var iy = 0; iy < G; iy++) {
+    var ky = iy < G / 2 ? iy : iy - G;
+    for (var ix = 0; ix < G; ix++) {
+      var kx = ix < G / 2 ? ix : ix - G;
+      var k2 = kx * kx + ky * ky, id = iy * G + ix;
+      if (k2 === 0 || ix === G / 2 || iy === G / 2) continue;
+      var amp = Math.pow(k2, nIdx / 4) * Math.exp(-k2 / (4 * kc * kc));
+      var ar = dr[id] * amp, ai = di[id] * amp;
+      xr[id] = -kx * ai / k2; xi[id] = kx * ar / k2;
+      yr[id] = -ky * ai / k2; yi[id] = ky * ar / k2;
+    }
+  }
+  fft2(xr, xi, true);
+  fft2(yr, yi, true);
+  var rms = 0;
+  for (q = 0; q < NP; q++) rms += xr[q] * xr[q] + yr[q] * yr[q];
+  rms = Math.sqrt(rms / NP);
+  var DISP = 5.6 / rms;             // rms displacement today, in grid cells
+  var psx = new Float32Array(NP), psy = new Float32Array(NP);
+  for (q = 0; q < NP; q++) { psx[q] = xr[q] * DISP; psy[q] = yr[q] * DISP; }
+  dr = di = xr = xi = yr = yi = null;
+
+  // Linear growth factor for flat LCDM (Carroll, Press & Turner 1992), D(z=0) = 1
+  var Om0 = 0.31;
+  function gfac(a) {
+    var E2 = Om0 / (a * a * a) + (1 - Om0), Om = Om0 / (a * a * a) / E2, OL = 1 - Om;
+    return 2.5 * Om / (Math.pow(Om, 4 / 7) - OL + (1 + Om / 2) * (1 + OL / 70));
+  }
+  var g0 = gfac(1);
+  function growth(a) { return a * gfac(a) / g0; }
+
+  // Colour map: plate navy through steel blue to pale blue-white, warming slightly in the densest knots
+  var stops = [[0, 18, 26, 43], [0.3, 38, 58, 102], [0.58, 112, 146, 204], [0.82, 222, 232, 247], [1, 255, 236, 196]];
+  var lut = new Uint8ClampedArray(256 * 3);
+  for (var li = 0; li < 256; li++) {
+    var tt = li / 255, si = 0;
+    while (si < stops.length - 2 && tt > stops[si + 1][0]) si++;
+    var s0 = stops[si], s1 = stops[si + 1], f = (tt - s0[0]) / (s1[0] - s0[0]);
+    for (var c = 0; c < 3; c++) lut[li * 3 + c] = s0[c + 1] + f * (s1[c + 1] - s0[c + 1]);
+  }
+
+  var rho = new Float32Array(NP), tmp = new Float32Array(NP);
+  // Periodic [1 2 1] binomial smoothing, removes the particle-lattice pattern in voids
+  function smooth(f) {
+    var x, y, r;
+    for (y = 0; y < G; y++) {
+      r = y * G;
+      for (x = 0; x < G; x++) tmp[r + x] = 0.25 * f[r + (x + G - 1) % G] + 0.5 * f[r + x] + 0.25 * f[r + (x + 1) % G];
+    }
+    for (y = 0; y < G; y++) {
+      var up = ((y + G - 1) % G) * G, dn = ((y + 1) % G) * G;
+      r = y * G;
+      for (x = 0; x < G; x++) f[r + x] = 0.25 * tmp[up + x] + 0.5 * tmp[r + x] + 0.25 * tmp[dn + x];
+    }
+  }
+  function render(D) {
+    rho.fill(0);
+    for (var y = 0; y < G; y++) {
+      for (var x = 0; x < G; x++) {
+        var p = y * G + x;
+        var px = x + D * psx[p], py = y + D * psy[p];
+        px -= Math.floor(px / G) * G; py -= Math.floor(py / G) * G;
+        var x0 = px | 0, y0 = py | 0, fx = px - x0, fy = py - y0;
+        var x1 = (x0 + 1) % G, y1 = (y0 + 1) % G;
+        rho[y0 * G + x0] += (1 - fx) * (1 - fy);
+        rho[y0 * G + x1] += fx * (1 - fy);
+        rho[y1 * G + x0] += (1 - fx) * fy;
+        rho[y1 * G + x1] += fx * fy;
+      }
+    }
+    smooth(rho);
+    var d = img.data;
+    for (var i = 0; i < NP; i++) {
+      var t = (Math.log(rho[i] + 0.04) / Math.LN10 + 0.45) / 1.2;
+      var L = t <= 0 ? 0 : t >= 1 ? 255 : (t * 255) | 0;
+      d[i * 4] = lut[L * 3]; d[i * 4 + 1] = lut[L * 3 + 1]; d[i * 4 + 2] = lut[L * 3 + 2]; d[i * 4 + 3] = 255;
+    }
+    octx.putImageData(img, 0, 0);
+    ctx.imageSmoothingEnabled = true;
+    ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(off, 0, G / 4, G, G / 2, 0, 0, W, H);
+  }
+
+  // Slider runs from z = 10 (left) to today (right), linear in scale factor
+  var aMin = 1 / 11;
+  function fromSlider(v) {
+    var a = aMin + (1 - aMin) * v / 1000;
+    var z = 1 / a - 1;
+    out.textContent = "z = " + (z < 0.05 ? "0" : z < 10 ? z.toFixed(1) : z.toFixed(0));
+    slider.setAttribute("aria-valuetext", "redshift " + out.textContent.slice(4));
+    render(growth(a));
+  }
+  slider.addEventListener("input", function () { fromSlider(+slider.value); });
+
+  // One moment of motion: structure forms once, from z = 10 to today, on first load
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  if (reduce || !window.requestAnimationFrame) {
+    fromSlider(+slider.value);
+  } else {
+    var start = null, dur = 2600;
+    (function step(ts) {
+      if (start === null) start = ts;
+      var k = Math.min((ts - start) / dur, 1);
+      var eased = 1 - Math.pow(1 - k, 2);
+      slider.value = Math.round(eased * 1000);
+      fromSlider(+slider.value);
+      if (k < 1) requestAnimationFrame(step);
+    })(performance.now());
+  }
+})();
+</script>
 </body>
 </html>
